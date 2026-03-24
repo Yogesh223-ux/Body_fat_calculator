@@ -1,0 +1,19 @@
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.neighbors import KNeighborsClassifier
+import pandas as pd 
+
+
+df=pd.read_csv(r"C:\Users\Yogesh\Downloads\bodyfat_clean.csv")
+x=df[["Age","Weight","Height","Abdomen"]]
+y=df[["BodyFat"]]
+#x_train,x_test,y_train,y_test=train_test_split(x,y,test_size=0.2,random_state=42)
+model=LinearRegression()
+model.fit(x,y)
+ag=float(input("Enter age :"))
+we=float(input("Enter Weight(lbs) :"))
+he=float(input("Enter Height(in inches):"))
+abd=float(input("Enter Abdomen (in cm) :"))
+new_data = pd.DataFrame([[ag,we,he,abd]],columns=["Age","Weight","Height","Abdomen"])
+ab=model.predict(new_data)[0]
+print(f"According To Your Details :\n Age :{ag}\n Weight :{we}\n Height :{he}\n Abdomen size {abd}\n Your Estimated BodyFat is {ab}%")
